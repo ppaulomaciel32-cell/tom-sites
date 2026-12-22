@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tom Sites · Desconto no plano de 1 ano</title>
+  <meta name="description" content="1 ano de acesso aos 214 modelos de site da Tom Sites com desconto. Peça pelo WhatsApp.">
+  <meta name="theme-color" content="#120a07">
+  <link rel="icon" href="../marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../funil/funil.css">
+  <script src="../rastreio.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="../">tom sites<i>.</i></a>
+    <a class="topo-link" href="../">Ver o site</a>
+  </header>
+  <main>
+    <div class="oferta">
+      <div>
+        <span class="rotulo">Desconto no plano de 1 ano</span>
+        <h1>1 ano de sites prontos por <em data-por>R$ 167.</em></h1>
+        <p class="lead">Todos os 214 modelos liberados por 12 meses. O desconto vale só para o plano de 1 ano e é feito pelo WhatsApp.</p>
+        <ul class="itens">
+          <li><span><strong>44 páginas completas</strong> de vendas, lançamento e institucional</span></li>
+          <li><span><strong>45 heros, 59 seções e 39 fundos animados</strong> para montar a sua</span></li>
+          <li><span><strong>136 prompts para IA</strong> que recriam o visual com o seu texto</span></li>
+          <li><span><strong>Sites para bio, portfólios e elementos 3D</strong></span></li>
+          <li><span><strong>Passo a passo</strong> para publicar no seu domínio</span></li>
+        </ul>
+        <div class="mini" aria-label="Alguns dos modelos">
+          <img src="../projetos/advogado-premium/card.webp" alt="Modelo para escritório de advocacia" width="1024" height="589" loading="lazy">
+          <img src="../projetos/estetica-nature/card.webp" alt="Modelo para estética e cosmética" width="1024" height="589" loading="lazy">
+          <img src="../projetos/neon-empresarial/card.webp" alt="Modelo para consultoria de empresas" width="1024" height="589" loading="lazy">
+        </div>
+      </div>
+
+      <aside class="cartao" aria-labelledby="preco-titulo">
+        <h2 id="preco-titulo" class="sr">Preço com desconto</h2>
+        <p class="preco-de">De <s data-de>R$ 197</s> por</p>
+        <p class="preco-por"><small>R$</small><span data-valor>167</span></p>
+        <p class="preco-mes" data-mes>dá R$ 13,92 por mês</p>
+        <p class="cupom"><span>Cupom</span><strong data-cupom>TOM30</strong></p>
+        <a class="botao botao-largo" data-pedir data-evento="Lead">Pedir no WhatsApp</a>
+        <p class="sem-zap" hidden>O WhatsApp de atendimento ainda não foi preenchido em loja.json, então o botão está desligado.</p>
+        <p class="validade" data-validade hidden></p>
+        <p class="outros" data-outros>1 mês por R$ 97 e 3 meses por R$ 147 continuam no preço normal.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="pe">
+    <span>© <span data-ano></span> Tom Sites</span>
+    <a href="../privacidade/">Privacidade</a>
+  </footer>
+
+  <script type="module">
+    import { loja, zap, reais } from '../funil/funil.js';
+
+    const c = await loja();
+    const d = { plano: '1 ano', de: 197, por: 167, cupom: 'TOM30', validoAte: '', ...(c.desconto || {}) };
+    const meses = (c.planos || []).find(p => p.nome === d.plano)?.meses || 12;
+    const q = s => document.querySelector(s);
+
+    q('[data-por]').textContent = `R$ ${reais(d.por)}.`;
+    q('[data-de]').textContent = `R$ ${reais(d.de)}`;
+    q('[data-valor]').textContent = reais(d.por);
+    q('[data-mes]').textContent = meses > 1 ? `dá R$ ${reais(Math.round((d.por / meses) * 100) / 100)} por mês` : '';
+    q('[data-cupom]').textContent = d.cupom;
+    const outros = (c.planos || []).filter(p => p.nome !== d.plano);
+    if (outros.length) q('[data-outros]').textContent = `${outros.map(p => `${p.nome} por R$ ${reais(p.preco)}`).join(' e ')} continuam no preço normal.`;
+
+    const botao = q('[data-pedir]');
+    botao.dataset.valor = d.por;
+    botao.dataset.plano = `${d.plano} com cupom ${d.cupom}`;
+
+    // validade real, só se o dono preencher; depois da data a oferta some e o botão leva para o site
+    const fim = /^\d{4}-\d{2}-\d{2}$/.test(d.validoAte) ? new Date(`${d.validoAte}T23:59:59-03:00`) : null;
+    if (fim && Date.now() > fim.getTime()) {
+      q('.oferta').innerHTML = '<div><h1>Este desconto <em>acabou.</em></h1><p class="lead">Os planos continuam no site.</p><a class="botao" href="../">Ver os planos</a></div>';
+    } else {
+      if (fim) {
+        const v = q('[data-validade]');
+        v.textContent = `Vale até ${fim.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })}.`;
+        v.hidden = false;
+      }
+      zap(c)(botao, `Oi! Quero o plano de ${d.plano} da Tom Sites com o cupom ${d.cupom}, por R$ ${reais(d.por)}.`);
+    }
+  </script>
+</body>
+</html>

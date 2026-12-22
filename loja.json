@@ -1,0 +1,35 @@
+{
+  "_leia": "Edite os valores e salve. Vale tanto aqui (public/loja.json) quanto na pasta publicada (dist/loja.json). Cada plano tem o seu link de pagamento em checkout; sem ele, o botão abre o WhatsApp com o nome do plano. whatsapp: só números, com 55 e DDD. pixelMeta: o número do pixel da Meta (vazio = sem pixel e sem aviso de cookies). desconto: a oferta da página /desconto/; validoAte (AAAA-MM-DD) é opcional e some da página depois da data. Campo vazio = botão ou link escondido.",
+  "planos": [
+    {
+      "nome": "1 mês",
+      "meses": 1,
+      "preco": 97,
+      "checkout": ""
+    },
+    {
+      "nome": "3 meses",
+      "meses": 3,
+      "preco": 147,
+      "checkout": ""
+    },
+    {
+      "nome": "1 ano",
+      "meses": 12,
+      "preco": 197,
+      "checkout": "",
+      "destaque": "Melhor preço por mês"
+    }
+  ],
+  "whatsapp": "",
+  "instagram": "",
+  "email": "",
+  "pixelMeta": "",
+  "desconto": {
+    "plano": "1 ano",
+    "de": 197,
+    "por": 167,
+    "cupom": "TOM30",
+    "validoAte": ""
+  }
+}
