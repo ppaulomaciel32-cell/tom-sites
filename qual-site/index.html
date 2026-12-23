@@ -71,6 +71,7 @@
 
   <script type="module">
     import { NICHOS, imagem, modelo, loja, zap } from '../funil/funil.js';
+    import { cartao } from '../funil/vitrine.js';
 
     const liga = zap(await loja());
     const form = document.querySelector('[data-teste]');
@@ -101,23 +102,12 @@
       const ms = n.modelos.map(modelo);
       form.querySelector('[data-nicho-nome]').textContent = `${n.nome.toLowerCase()}.`;
       const extra = { 'ainda não tenho domínio': ' Sem domínio ainda? No WhatsApp a gente mostra como registrar o seu.', 'não sei o que é domínio': ' Domínio é o endereço do site, tipo seunome.com.br. No WhatsApp a gente explica.' };
-      form.querySelector('[data-resumo]').textContent = `Os três já vêm prontos: é só trocar o texto e publicar.${extra[r.dominio] || ''}`;
-      form.querySelector('[data-modelos]').replaceChildren(...ms.map(m => {
-        const li = document.createElement('li');
-        const img = new Image(1024, 589);
-        img.src = imagem(m.id);
-        img.alt = `Modelo ${m.nome}`;
-        img.decoding = 'async';
-        const h = document.createElement('h3');
-        h.textContent = m.nome;
-        const p = document.createElement('p');
-        p.textContent = m.tipo;
-        li.append(img, h, p);
-        return li;
-      }));
+      form.querySelector('[data-resumo]').textContent = `Toque em um modelo para abrir e rolar o site inteiro. Todos já vêm prontos: é só trocar o texto e publicar.${extra[r.dominio] || ''}`;
+      form.querySelector('[data-modelos]').replaceChildren(...ms.map(m => cartao(m, imagem(m.id), (a, x) => liga(a,
+        `Oi! Fiz o teste da Tom Sites. Meu negócio: ${n.frase}. Quero ${r.objetivo} e ${r.dominio}. Gostei do modelo ${x.nome}.`))));
       const bio = r.objetivo.includes('links') ? ' Também quero ver os modelos de link na bio.' : '';
       liga(form.querySelector('[data-pedir]'),
-        `Oi! Fiz o teste da Tom Sites. Meu negócio: ${n.frase}. Quero ${r.objetivo} e ${r.dominio}. Gostei destes modelos: ${ms.map(m => m.nome).join(', ')}.${bio}`);
+        `Oi! Fiz o teste da Tom Sites. Meu negócio: ${n.frase}. Quero ${r.objetivo} e ${r.dominio}. Vi estes modelos: ${ms.map(m => m.nome).join(', ')}.${bio}`);
       form.querySelector('[data-pedir]').dataset.plano = `Teste: ${n.nome}`;
       window.tomEvento?.('ViewContent', { content_name: `Teste: ${n.nome}` });
       mostra(etapas.length);

@@ -2,6 +2,36 @@
 // Número, desconto e preços saem de ../loja.json, o mesmo arquivo da landing.
 
 const MODELOS = {
+  'toga': ['Toga', 'Escritório de advocacia clássico'],
+  'temis': ['Têmis', 'Advogada autônoma'],
+  'clausula': ['Cláusula', 'Contratos para empresas'],
+  'molar': ['Molar', 'Clínica odontológica'],
+  'iris': ['Íris', 'Oftalmologista'],
+  'capsula': ['Cápsula', 'Clínica médica popular'],
+  'ambar': ['Âmbar', 'Cosmético e skincare'],
+  'rouge': ['Rouge', 'Estúdio de maquiagem'],
+  'petala': ['Pétala', 'Clínica de estética'],
+  'citrico': ['Cítrico', 'Nutricionista'],
+  'caroco': ['Caroço', 'Marmitas e comida saudável'],
+  'pomar': ['Pomar', 'Nutrição infantil'],
+  'tigela': ['Tigela', 'Loja de açaí'],
+  'copao': ['Copão', 'Açaí e sorvete no copo'],
+  'palmeira': ['Palmeira', 'Açaí puro e atacado'],
+  'carga': ['Carga', 'Personal trainer'],
+  'ferro': ['Ferro', 'Academia de bairro'],
+  'quadra': ['Quadra', 'Beach tennis e tênis'],
+  'cobogo': ['Cobogó', 'Arquitetura brasileira'],
+  'varanda': ['Varanda', 'Construtora e casas sob medida'],
+  'espiral': ['Espiral', 'Portfólio de arquitetura'],
+  'aperta-o-play': ['Aperta o Play', 'Curso online em vídeo'],
+  'estante': ['Estante', 'Escola e reforço escolar'],
+  'no-ar': ['No Ar', 'Podcast e curso de oratória'],
+  'modulo': ['Módulo', 'Consultoria e tecnologia'],
+  'saldo': ['Saldo', 'Contabilidade e finanças'],
+  'porto': ['Porto', 'Logística e transporte'],
+  'navalha': ['Navalha', 'Barbearia'],
+  'osso-duro': ['Osso Duro', 'Pet shop'],
+  'granulado': ['Granulado', 'Confeitaria e doces'],
   'advogado-premium': ['Advogado Premium', 'Escritório de advocacia'],
   'financas-tradicional': ['Finanças Tradicional', 'Educação financeira'],
   'horizonte-azul': ['Horizonte Azul', 'Mentoria de posicionamento'],
@@ -27,19 +57,22 @@ const MODELOS = {
 };
 
 export const NICHOS = {
-  advocacia: { nome: 'Advocacia', frase: 'advocacia', modelos: ['advogado-premium', 'financas-tradicional', 'horizonte-azul'] },
-  saude: { nome: 'Saúde e clínica', frase: 'saúde e clínica', modelos: ['raizes-3d', 'saude-astheric', 'spa-relax'] },
-  estetica: { nome: 'Estética e beleza', frase: 'estética e beleza', modelos: ['estetica-nature', 'beauty-interactive', 'spa-relax'] },
-  nutricao: { nome: 'Nutrição', frase: 'nutrição', modelos: ['nutri-green', 'vinho-floral', 'saude-astheric'] },
-  esporte: { nome: 'Esporte e personal', frase: 'esporte e treino', modelos: ['running-black', 'nutri-green', 'saude-astheric'] },
-  arquitetura: { nome: 'Arquitetura e design', frase: 'arquitetura e design', modelos: ['arquiteto-minimalista', 'portfolio-white', 'agencia-texturizada'] },
-  cursos: { nome: 'Cursos e infoprodutos', frase: 'cursos e infoprodutos', modelos: ['style-criativo', 'lancamento-verde', 'glitch-magenta'] },
-  empresas: { nome: 'Consultoria e empresas', frase: 'consultoria para empresas', modelos: ['neon-empresarial', 'black-tech', 'interative-blue'] },
-  outro: { nome: 'Outro negócio', frase: 'outro tipo de negócio', modelos: ['institucional-clean', 'branding-classico', 'horizonte-azul'] },
+  advocacia: { nome: 'Advocacia', frase: 'advocacia', modelos: ['toga', 'temis', 'clausula', 'advogado-premium', 'financas-tradicional', 'horizonte-azul'] },
+  saude: { nome: 'Saúde e clínica', frase: 'saúde e clínica', modelos: ['molar', 'iris', 'capsula', 'raizes-3d', 'saude-astheric', 'spa-relax'] },
+  estetica: { nome: 'Estética e beleza', frase: 'estética e beleza', modelos: ['ambar', 'rouge', 'petala', 'estetica-nature', 'beauty-interactive', 'spa-relax'] },
+  nutricao: { nome: 'Nutrição', frase: 'nutrição', modelos: ['citrico', 'caroco', 'pomar', 'nutri-green', 'vinho-floral', 'saude-astheric'] },
+  acai: { nome: 'Loja de açaí e doces', frase: 'loja de açaí e doces', modelos: ['tigela', 'copao', 'palmeira', 'granulado', 'citrico', 'caroco'] },
+  esporte: { nome: 'Esporte e personal', frase: 'esporte e treino', modelos: ['carga', 'ferro', 'quadra', 'running-black', 'nutri-green', 'saude-astheric'] },
+  arquitetura: { nome: 'Arquitetura e design', frase: 'arquitetura e design', modelos: ['cobogo', 'varanda', 'espiral', 'arquiteto-minimalista', 'portfolio-white', 'agencia-texturizada'] },
+  cursos: { nome: 'Cursos e infoprodutos', frase: 'cursos e infoprodutos', modelos: ['aperta-o-play', 'estante', 'no-ar', 'style-criativo', 'lancamento-verde', 'glitch-magenta'] },
+  empresas: { nome: 'Consultoria e empresas', frase: 'consultoria para empresas', modelos: ['modulo', 'saldo', 'porto', 'neon-empresarial', 'black-tech', 'interative-blue'] },
+  outro: { nome: 'Outro negócio', frase: 'outro tipo de negócio', modelos: ['navalha', 'osso-duro', 'granulado', 'institucional-clean', 'branding-classico', 'horizonte-azul'] },
 };
 
+// modelos com a gravação da tela do celular (rolo-cel.mp4)
+const CELULAR = new Set(['toga', 'temis', 'clausula', 'molar', 'iris', 'capsula', 'ambar', 'rouge', 'petala', 'citrico', 'caroco', 'pomar', 'tigela', 'copao', 'palmeira', 'carga', 'ferro', 'quadra', 'cobogo', 'varanda', 'espiral', 'aperta-o-play', 'estante', 'no-ar', 'modulo', 'saldo', 'porto', 'navalha', 'osso-duro', 'granulado']);
 export const imagem = id => `../projetos/${id}/card.webp`;
-export const modelo = id => ({ id, nome: MODELOS[id][0], tipo: MODELOS[id][1] });
+export const modelo = id => ({ id, nome: MODELOS[id][0], tipo: MODELOS[id][1], celular: CELULAR.has(id) });
 export const reais = v => Number(v).toLocaleString('pt-BR', { minimumFractionDigits: Number.isInteger(Number(v)) ? 0 : 2, maximumFractionDigits: 2 });
 
 export async function loja() {

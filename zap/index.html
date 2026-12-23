@@ -18,7 +18,7 @@
   <main>
     <span class="rotulo">Resposta no WhatsApp</span>
     <h1>Me conta o seu negócio. Eu mando os <em>modelos.</em></h1>
-    <p class="lead">São 214 modelos de site prontos. Toque no seu tipo de negócio e a conversa já abre com a mensagem escrita.</p>
+    <p class="lead">São 244 modelos de site prontos. Toque no seu tipo de negócio e a conversa já abre com a mensagem escrita.</p>
 
     <ul class="nichos" data-nichos></ul>
     <p class="sem-zap" hidden>O WhatsApp de atendimento ainda não foi preenchido em loja.json, então os botões estão desligados.</p>
@@ -58,7 +58,7 @@
     }
 
     // faixa com modelos reais, repetida para girar sem emenda
-    const ids = [...new Set(Object.values(NICHOS).flatMap(n => n.modelos))].slice(0, 12);
+    const ids = [...new Set(Object.values(NICHOS).flatMap(n => n.modelos.slice(0, 2)))];
     const trilho = document.querySelector('[data-faixa]');
     for (const volta of [0, 1]) for (const id of ids) {
       const m = modelo(id);
