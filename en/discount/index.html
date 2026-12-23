@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tom Sites · Discount on the 1-year plan</title>
+  <meta name="description" content="1 year of access to the 244 Tom Sites website templates at a discount. Order on WhatsApp.">
+  <meta name="theme-color" content="#120a07">
+  <link rel="icon" href="../../marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../funil/funil.css">
+  <script src="../rastreio.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="../">tom sites<i>.</i></a>
+    <a class="topo-link" href="../">See the site</a>
+  </header>
+  <main>
+    <div class="oferta">
+      <div>
+        <span class="rotulo">Discount on the 1-year plan</span>
+        <h1>1 year of ready-made sites for <em data-por>US$33.</em></h1>
+        <p class="lead">All 244 templates open for 12 months. 30 come with the text in English; in the others it is in Portuguese, for you to replace. The discount is only for the 1-year plan and is applied on WhatsApp.</p>
+        <ul class="itens">
+          <li><span><strong>74 full pages</strong> for sales, launches and companies</span></li>
+          <li><span><strong>45 heroes, 59 sections and 39 animated backgrounds</strong> to build your own</span></li>
+          <li><span><strong>166 AI prompts</strong> that recreate the look with your text</span></li>
+          <li><span><strong>Link-in-bio pages, portfolios and 3D elements</strong></span></li>
+          <li><span><strong>Step-by-step guide</strong> to publish on your domain</span></li>
+        </ul>
+        <div class="mini" aria-label="Some of the templates">
+          <img src="../../projetos/temis/en/card.webp" alt="Template for a lawyer" width="1024" height="589" loading="lazy">
+          <img src="../../projetos/ambar/en/card.webp" alt="Template for skincare" width="1024" height="589" loading="lazy">
+          <img src="../../projetos/modulo/en/card.webp" alt="Template for business consulting" width="1024" height="589" loading="lazy">
+        </div>
+      </div>
+
+      <aside class="cartao" aria-labelledby="preco-titulo">
+        <h2 id="preco-titulo" class="sr">Discounted price</h2>
+        <p class="preco-de">From <s data-de>US$39</s> to</p>
+        <p class="preco-por"><small>US$</small><span data-valor>33</span></p>
+        <p class="preco-mes" data-mes>works out to US$2.75 a month</p>
+        <p class="cupom"><span>Coupon</span><strong data-cupom>TOM30</strong></p>
+        <a class="botao botao-largo" data-pedir data-evento="Lead">Order on WhatsApp</a>
+        <p class="sem-zap" hidden>The WhatsApp number has not been set in loja.json yet, so the button is off.</p>
+        <p class="validade" data-validade hidden></p>
+        <p class="outros" data-outros>1 month and 3 months stay at the regular price.</p>
+      </aside>
+    </div>
+  </main>
+  <footer class="pe">
+    <span>© <span data-ano></span> Tom Sites</span>
+    <a href="../privacy/">Privacy</a>
+    <nav class="linguas" aria-label="Language"><a href="../../desconto/" lang="pt-BR" hreflang="pt-BR">Português</a> <a href="../../en/discount/" lang="en" hreflang="en" aria-current="page">English</a> <a href="../../es/descuento/" lang="es" hreflang="es">Español</a></nav>
+  </footer>
+
+  <script type="module">
+    import { loja, zap, reais } from '../funil/funil.js';
+
+    const c = await loja();
+    const d = { plano: '1 year', de: 39, por: 33, cupom: 'TOM30', validoAte: '', ...(c.desconto || {}) };
+    const meses = (c.planos || []).find(p => p.nome === d.plano)?.meses || 12;
+    const q = s => document.querySelector(s);
+
+    q('[data-por]').textContent = `US$${reais(d.por)}.`;
+    q('[data-de]').textContent = `US$${reais(d.de)}`;
+    q('[data-valor]').textContent = reais(d.por);
+    q('[data-mes]').textContent = meses > 1 ? `works out to US$${reais(Math.round((d.por / meses) * 100) / 100)} a month` : '';
+    q('[data-cupom]').textContent = d.cupom;
+    const outros = (c.planos || []).filter(p => p.nome !== d.plano);
+    if (outros.length) q('[data-outros]').textContent = `${outros.map(p => `${p.nome} for US$${reais(p.preco)}`).join(' and ')} stay at the regular price.`;
+
+    const botao = q('[data-pedir]');
+    botao.dataset.valor = d.por;
+    botao.dataset.plano = `${d.plano} with coupon ${d.cupom}`;
+
+    // validade real, só se o dono preencher; depois da data a oferta some e o botão leva para o site
+    const fim = /^\d{4}-\d{2}-\d{2}$/.test(d.validoAte) ? new Date(`${d.validoAte}T23:59:59-03:00`) : null;
+    if (fim && Date.now() > fim.getTime()) {
+      q('.oferta').innerHTML = '<div><h1>This discount <em>has ended.</em></h1><p class="lead">The plans are still on the site.</p><a class="botao" href="../">See the plans</a></div>';
+    } else {
+      if (fim) {
+        const v = q('[data-validade]');
+        v.textContent = `Valid until ${fim.toLocaleDateString('en-US', { timeZone: 'America/Sao_Paulo', dateStyle: 'long' })}.`;
+        v.hidden = false;
+      }
+      zap(c)(botao, `Hi! I want the Tom Sites plan (${d.plano}) with coupon ${d.cupom}, for US$${reais(d.por)}.`);
+    }
+  </script>
+</body>
+</html>

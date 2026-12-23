@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tom Sites · Get website templates on WhatsApp</title>
+  <meta name="description" content="Choose your type of business and get ready-made website templates on WhatsApp.">
+  <meta name="theme-color" content="#120a07">
+  <link rel="icon" href="../../marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../funil/funil.css">
+  <script src="../rastreio.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="../">tom sites<i>.</i></a>
+    <a class="topo-link" href="../">See the site</a>
+  </header>
+  <main>
+    <span class="rotulo">Reply on WhatsApp</span>
+    <h1>Tell me your business. I’ll send the <em>templates.</em></h1>
+    <p class="lead">There are 244 ready-made website templates. Tap your type of business and the chat opens with the message already written.</p>
+
+    <ul class="nichos" data-nichos></ul>
+    <p class="sem-zap" hidden>The WhatsApp number has not been set in loja.json yet, so the buttons are off.</p>
+
+    <div class="faixa" aria-label="Some of the templates">
+      <div class="faixa-trilho" data-faixa></div>
+    </div>
+
+    <p class="rodape-nota">Plans from US$19. Any plan opens the whole library.</p>
+  </main>
+  <footer class="pe">
+    <span>© <span data-ano></span> Tom Sites</span>
+    <a href="../privacy/">Privacy</a>
+    <nav class="linguas" aria-label="Language"><a href="../../zap/" lang="pt-BR" hreflang="pt-BR">Português</a> <a href="../../en/whatsapp/" lang="en" hreflang="en" aria-current="page">English</a> <a href="../../es/whatsapp/" lang="es" hreflang="es">Español</a></nav>
+  </footer>
+
+  <script type="module">
+    import { NICHOS, imagem, modelo, loja, zap } from '../funil/funil.js';
+
+    const liga = zap(await loja());
+    const lista = document.querySelector('[data-nichos]');
+    const extras = { bio: { nome: 'Link in bio', frase: 'link in bio' } };
+    const { outro, ...resto } = NICHOS;
+    for (const [chave, n] of Object.entries({ ...resto, ...extras, outro })) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'nicho';
+      a.textContent = n.nome;
+      a.dataset.evento = 'Lead';
+      a.dataset.plano = `Funil WhatsApp EN: ${n.nome}`;
+      const texto = {
+        outro: 'Hi! I came from the Tom Sites ad and I’d like to see website templates for my business.',
+        bio: 'Hi! I came from the Tom Sites ad and I’d like to see the link-in-bio templates.',
+      }[chave] || `Hi! I came from the Tom Sites ad. My business: ${n.frase}. I’d like to see website templates.`;
+      liga(a, texto);
+      li.append(a);
+      lista.append(li);
+    }
+
+    // faixa com modelos reais, repetida para girar sem emenda
+    const ids = [...new Set(Object.values(NICHOS).flatMap(n => n.modelos.slice(0, 2)))];
+    const trilho = document.querySelector('[data-faixa]');
+    for (const volta of [0, 1]) for (const id of ids) {
+      const m = modelo(id);
+      const fig = document.createElement('figure');
+      if (volta) fig.setAttribute('aria-hidden', 'true');
+      const img = new Image(1024, 589);
+      img.src = imagem(id);
+      img.alt = volta ? '' : `${m.nome} template: ${m.tipo.toLowerCase()}`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      const leg = document.createElement('figcaption');
+      leg.textContent = m.tipo;
+      fig.append(img, leg);
+      trilho.append(fig);
+    }
+  </script>
+</body>
+</html>

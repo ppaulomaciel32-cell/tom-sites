@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tom Sites · Recibe plantillas de sitios por WhatsApp</title>
+  <meta name="description" content="Elige tu tipo de negocio y recibe por WhatsApp plantillas de sitios listas para tu dominio.">
+  <meta name="theme-color" content="#120a07">
+  <link rel="icon" href="../../marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../funil/funil.css">
+  <script src="../rastreio.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="../">tom sites<i>.</i></a>
+    <a class="topo-link" href="../">Ver el sitio</a>
+  </header>
+  <main>
+    <span class="rotulo">Respuesta por WhatsApp</span>
+    <h1>Cuéntame tu negocio. Yo te envío las <em>plantillas.</em></h1>
+    <p class="lead">Son 244 plantillas de sitios listas. Toca tu tipo de negocio y el chat se abre con el mensaje ya escrito.</p>
+
+    <ul class="nichos" data-nichos></ul>
+    <p class="sem-zap" hidden>El WhatsApp de atención aún no está en loja.json, así que los botones están apagados.</p>
+
+    <div class="faixa" aria-label="Algunas de las plantillas">
+      <div class="faixa-trilho" data-faixa></div>
+    </div>
+
+    <p class="rodape-nota">Planes desde US$ 19. Cualquier plan abre la biblioteca completa.</p>
+  </main>
+  <footer class="pe">
+    <span>© <span data-ano></span> Tom Sites</span>
+    <a href="../privacidad/">Privacidad</a>
+    <nav class="linguas" aria-label="Idioma"><a href="../../zap/" lang="pt-BR" hreflang="pt-BR">Português</a> <a href="../../en/whatsapp/" lang="en" hreflang="en">English</a> <a href="../../es/whatsapp/" lang="es" hreflang="es" aria-current="page">Español</a></nav>
+  </footer>
+
+  <script type="module">
+    import { NICHOS, imagem, modelo, loja, zap } from '../funil/funil.js';
+
+    const liga = zap(await loja());
+    const lista = document.querySelector('[data-nichos]');
+    const extras = { bio: { nome: 'Enlace en la bio', frase: 'enlace en la bio' } };
+    const { outro, ...resto } = NICHOS;
+    for (const [chave, n] of Object.entries({ ...resto, ...extras, outro })) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'nicho';
+      a.textContent = n.nome;
+      a.dataset.evento = 'Lead';
+      a.dataset.plano = `Funil WhatsApp ES: ${n.nome}`;
+      const texto = {
+        outro: '¡Hola! Vengo del anuncio de Tom Sites y quiero ver plantillas de sitios para mi negocio.',
+        bio: '¡Hola! Vengo del anuncio de Tom Sites y quiero ver las plantillas para enlace en la bio.',
+      }[chave] || `¡Hola! Vengo del anuncio de Tom Sites. Mi negocio: ${n.frase}. Quiero ver plantillas de sitios.`;
+      liga(a, texto);
+      li.append(a);
+      lista.append(li);
+    }
+
+    // faixa com modelos reais, repetida para girar sem emenda
+    const ids = [...new Set(Object.values(NICHOS).flatMap(n => n.modelos.slice(0, 2)))];
+    const trilho = document.querySelector('[data-faixa]');
+    for (const volta of [0, 1]) for (const id of ids) {
+      const m = modelo(id);
+      const fig = document.createElement('figure');
+      if (volta) fig.setAttribute('aria-hidden', 'true');
+      const img = new Image(1024, 589);
+      img.src = imagem(id);
+      img.alt = volta ? '' : `Plantilla ${m.nome}: ${m.tipo.toLowerCase()}`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      const leg = document.createElement('figcaption');
+      leg.textContent = m.tipo;
+      fig.append(img, leg);
+      trilho.append(fig);
+    }
+  </script>
+</body>
+</html>

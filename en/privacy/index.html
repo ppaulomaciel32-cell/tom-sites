@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tom Sites · Privacy and cookies</title>
+  <meta name="description" content="How Tom Sites uses cookies and what happens to your data.">
+  <meta name="theme-color" content="#120a07">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../funil/funil.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="../">tom sites<i>.</i></a>
+    <a class="topo-link" href="../">See the site</a>
+  </header>
+  <main class="texto">
+    <h1>Privacy and <em>cookies.</em></h1>
+    <p class="lead">What this site keeps, why it keeps it and how you can change your mind.</p>
+
+    <h2>Meta cookies</h2>
+    <p>When you accept the cookie notice, the site turns on the Meta Pixel (Facebook and Instagram). It counts visits and clicks on the plan and WhatsApp buttons, so we know which ads work. That data goes to Meta and follows its privacy policy.</p>
+    <p>If you decline, the pixel is not loaded and nothing is sent to Meta.</p>
+
+    <h2>Forms and WhatsApp</h2>
+    <p>The quiz and discount pages do not keep your answers. They only become a written message that you check and decide whether to send on WhatsApp. The chat follows WhatsApp’s own rules.</p>
+
+    <h2>Purchase and client area</h2>
+    <p>When you buy, we keep your name, your email and the plan’s end date so we can open your access to the library. Payment happens on the payment provider’s page: we never see or keep your card details.</p>
+
+    <h2>Changing your mind</h2>
+    <p>To withdraw your cookie consent, <button class="botao botao-contorno" type="button" data-esquece>erase your choice</button> and the notice comes back on the next page. To ask for a copy of your data or for its deletion, contact us through the WhatsApp or email shown on the site.</p>
+  </main>
+  <footer class="pe">
+    <span>© <span data-ano></span> Tom Sites</span>
+    <a href="../">Back to the site</a>
+    <nav class="linguas" aria-label="Language"><a href="../../privacidade/" lang="pt-BR" hreflang="pt-BR">Português</a> <a href="../../en/privacy/" lang="en" hreflang="en" aria-current="page">English</a> <a href="../../es/privacidad/" lang="es" hreflang="es">Español</a></nav>
+  </footer>
+  <script type="module">
+    import '../funil/funil.js';
+    const b = document.querySelector('[data-esquece]');
+    b.addEventListener('click', () => {
+      try { localStorage.removeItem('tom-cookies'); } catch { /* sem armazenamento: não há escolha guardada */ }
+      // os cookies que o pixel gravou: no endereço atual e em cada domínio acima dele
+      const partes = location.hostname.split('.');
+      const donos = ['', ...partes.map((_, i) => `; domain=.${partes.slice(i).join('.')}`)];
+      for (const nome of ['_fbp', '_fbc']) for (const dono of donos) document.cookie = `${nome}=; Max-Age=0; path=/${dono}`;
+      b.textContent = 'choice erased';
+      b.disabled = true;
+    });
+  </script>
+</body>
+</html>

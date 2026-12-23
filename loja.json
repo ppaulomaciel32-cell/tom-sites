@@ -1,5 +1,5 @@
 {
-  "_leia": "Edite os valores e salve. Vale tanto aqui (public/loja.json) quanto na pasta publicada (dist/loja.json). Cada plano tem o seu link de pagamento em checkout; sem ele, o botão abre o WhatsApp com o nome do plano. whatsapp: só números, com 55 e DDD. pixelMeta: o número do pixel da Meta (vazio = sem pixel e sem aviso de cookies). desconto: a oferta da página /desconto/; validoAte (AAAA-MM-DD) é opcional e some da página depois da data. Campo vazio = botão ou link escondido.",
+  "_leia": "Edite os valores e salve. Vale tanto aqui (public/loja.json) quanto na pasta publicada (dist/loja.json). Cada plano tem o seu link de pagamento em checkout; sem ele, o botão abre o WhatsApp com o nome do plano. whatsapp: só números, com 55 e DDD. pixelMeta: o número do pixel da Meta (vazio = sem pixel e sem aviso de cookies). desconto: a oferta da página /desconto/; validoAte (AAAA-MM-DD) é opcional e some da página depois da data. Campo vazio = botão ou link escondido. idiomas: os planos e o desconto das páginas em inglês (en) e espanhol (es), em dólar; o checkout delas precisa aceitar cartão de fora do Brasil.",
   "planos": [
     {
       "nome": "1 mês",
@@ -31,5 +31,67 @@
     "por": 167,
     "cupom": "TOM30",
     "validoAte": ""
+  },
+  "idiomas": {
+    "en": {
+      "planos": [
+        {
+          "nome": "1 month",
+          "meses": 1,
+          "preco": 19,
+          "checkout": ""
+        },
+        {
+          "nome": "3 months",
+          "meses": 3,
+          "preco": 29,
+          "checkout": ""
+        },
+        {
+          "nome": "1 year",
+          "meses": 12,
+          "preco": 39,
+          "checkout": "",
+          "destaque": "Best price per month"
+        }
+      ],
+      "desconto": {
+        "plano": "1 year",
+        "de": 39,
+        "por": 33,
+        "cupom": "TOM30",
+        "validoAte": ""
+      }
+    },
+    "es": {
+      "planos": [
+        {
+          "nome": "1 mes",
+          "meses": 1,
+          "preco": 19,
+          "checkout": ""
+        },
+        {
+          "nome": "3 meses",
+          "meses": 3,
+          "preco": 29,
+          "checkout": ""
+        },
+        {
+          "nome": "1 año",
+          "meses": 12,
+          "preco": 39,
+          "checkout": "",
+          "destaque": "Mejor precio por mes"
+        }
+      ],
+      "desconto": {
+        "plano": "1 año",
+        "de": 39,
+        "por": 33,
+        "cupom": "TOM30",
+        "validoAte": ""
+      }
+    }
   }
 }

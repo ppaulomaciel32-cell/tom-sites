@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tom Sites · ¿Qué sitio va con tu negocio?</title>
+  <meta name="description" content="Responde 3 preguntas y mira las plantillas que van con tu negocio.">
+  <meta name="theme-color" content="#120a07">
+  <link rel="icon" href="../../marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../funil/funil.css">
+  <script src="../rastreio.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="../">tom sites<i>.</i></a>
+    <a class="topo-link" href="../">Ver el sitio</a>
+  </header>
+  <main>
+    <form class="teste" data-teste novalidate>
+      <span class="rotulo">3 preguntas, menos de 1 minuto</span>
+      <h1 class="sr">¿Qué sitio va con tu negocio?</h1>
+      <ol class="passos" aria-hidden="true"><li></li><li></li><li></li></ol>
+
+      <section class="etapa" data-etapa="0">
+        <fieldset>
+          <legend>¿Cuál es tu <em>negocio?</em></legend>
+          <div class="opcoes" data-nichos></div>
+        </fieldset>
+        <div class="navega"><button class="botao" type="button" data-segue hidden>Continuar</button></div>
+      </section>
+
+      <section class="etapa" data-etapa="1" hidden>
+        <fieldset>
+          <legend>¿Qué tiene que hacer <em>el sitio?</em></legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="objetivo" value="vender mi producto o curso"><span>Vender un producto o curso</span></label>
+            <label class="opcao"><input type="radio" name="objetivo" value="llevar clientes a mi WhatsApp"><span>Llevar clientes a WhatsApp</span></label>
+            <label class="opcao"><input type="radio" name="objetivo" value="mostrar mi trabajo"><span>Mostrar mi trabajo</span></label>
+            <label class="opcao"><input type="radio" name="objetivo" value="reunir los enlaces de mi bio"><span>Reunir los enlaces de mi bio</span></label>
+          </div>
+        </fieldset>
+        <div class="navega"><button class="botao botao-contorno" type="button" data-volta>Volver</button><button class="botao" type="button" data-segue hidden>Continuar</button></div>
+      </section>
+
+      <section class="etapa" data-etapa="2" hidden>
+        <fieldset>
+          <legend>¿Ya tienes <em>dominio?</em></legend>
+          <div class="opcoes">
+            <label class="opcao"><input type="radio" name="dominio" value="ya tengo dominio"><span>Ya tengo</span></label>
+            <label class="opcao"><input type="radio" name="dominio" value="todavía no tengo dominio"><span>Todavía no</span></label>
+            <label class="opcao"><input type="radio" name="dominio" value="no sé qué es un dominio"><span>No sé qué es</span></label>
+          </div>
+        </fieldset>
+        <div class="navega"><button class="botao botao-contorno" type="button" data-volta>Volver</button><button class="botao" type="button" data-segue hidden>Continuar</button></div>
+      </section>
+
+      <section class="resultado" data-resultado hidden aria-live="polite">
+        <h2 tabindex="-1" data-resultado-titulo>Plantillas para <em data-nicho-nome>tu negocio.</em></h2>
+        <p class="resumo" data-resumo></p>
+        <ul class="modelos" data-modelos></ul>
+        <a class="botao" data-pedir data-evento="Lead">Recibir estas por WhatsApp</a>
+        <p class="sem-zap" hidden>El WhatsApp de atención aún no está en loja.json, así que el botón está apagado.</p>
+        <div class="navega"><button class="botao botao-contorno" type="button" data-recomeca>Repetir el test</button></div>
+      </section>
+    </form>
+  </main>
+  <footer class="pe">
+    <span>© <span data-ano></span> Tom Sites</span>
+    <a href="../privacidad/">Privacidad</a>
+    <nav class="linguas" aria-label="Idioma"><a href="../../qual-site/" lang="pt-BR" hreflang="pt-BR">Português</a> <a href="../../en/quiz/" lang="en" hreflang="en">English</a> <a href="../../es/test/" lang="es" hreflang="es" aria-current="page">Español</a></nav>
+  </footer>
+
+  <script type="module">
+    import { NICHOS, imagem, modelo, loja, zap } from '../funil/funil.js';
+    import { cartao } from '../funil/vitrine.js';
+
+    const liga = zap(await loja());
+    const form = document.querySelector('[data-teste]');
+    const etapas = [...form.querySelectorAll('[data-etapa]')];
+    const passos = [...form.querySelectorAll('.passos li')];
+    const resultado = form.querySelector('[data-resultado]');
+
+    form.querySelector('[data-nichos]').append(...Object.entries(NICHOS).map(([chave, n]) => {
+      const label = document.createElement('label');
+      label.className = 'opcao';
+      label.innerHTML = '<input type="radio" name="nicho"><span></span>';
+      label.querySelector('input').value = chave;
+      label.querySelector('span').textContent = n.nome;
+      return label;
+    }));
+
+    const mostra = i => {
+      etapas.forEach((e, k) => { e.hidden = k !== i; });
+      resultado.hidden = i < etapas.length;
+      passos.forEach((p, k) => p.classList.toggle('feito', k < Math.min(i + 1, passos.length) && (k < i || i >= etapas.length)));
+      const alvo = i < etapas.length ? etapas[i].querySelector('legend') : resultado.querySelector('[data-resultado-titulo]');
+      if (i > 0) { alvo.setAttribute('tabindex', '-1'); alvo.focus({ preventScroll: false }); }
+    };
+
+    const mostraResultado = () => {
+      const r = Object.fromEntries(new FormData(form));
+      const n = NICHOS[r.nicho];
+      const ms = n.modelos.map(modelo);
+      form.querySelector('[data-nicho-nome]').textContent = `${n.nome.toLowerCase()}.`;
+      const extra = { 'todavía no tengo dominio': ' ¿Sin dominio todavía? Por WhatsApp te mostramos cómo registrar el tuyo.', 'no sé qué es un dominio': ' El dominio es la dirección del sitio, como tunombre.com. Por WhatsApp te lo explicamos.' };
+      form.querySelector('[data-resumo]').textContent = `Toca una plantilla para abrirla y recorrer el sitio completo. Ya vienen listas: solo cambia el texto y publica.${extra[r.dominio] || ''}`;
+      form.querySelector('[data-modelos]').replaceChildren(...ms.map(m => cartao(m, imagem(m.id), (a, x) => liga(a,
+        `¡Hola! Hice el test de Tom Sites. Mi negocio: ${n.frase}. Quiero ${r.objetivo} y ${r.dominio}. Me gustó la plantilla ${x.nome}.`))));
+      const bio = r.objetivo.includes('enlaces') ? ' También quiero ver las plantillas de enlace en la bio.' : '';
+      liga(form.querySelector('[data-pedir]'),
+        `¡Hola! Hice el test de Tom Sites. Mi negocio: ${n.frase}. Quiero ${r.objetivo} y ${r.dominio}. Vi estas plantillas: ${ms.map(m => m.nome).join(', ')}.${bio}`);
+      form.querySelector('[data-pedir]').dataset.plano = `Teste ES: ${n.nome}`;
+      window.tomEvento?.('ViewContent', { content_name: `Teste ES: ${n.nome}` });
+      mostra(etapas.length);
+    };
+
+    // tocar numa resposta já avança, mesmo na que estava marcada. Pelo teclado as setas só marcam: quem avança é o
+    // botão Continuar (ou Enter).
+    let espera = 0;
+    let peloToque = false;
+    const segue = i => {
+      clearTimeout(espera);
+      if (etapas[i].hidden || !etapas[i].querySelector('input:checked')) return;
+      if (i + 1 < etapas.length) mostra(i + 1); else mostraResultado();
+    };
+    const botoesSegue = () => etapas.forEach(e => { e.querySelector('[data-segue]').hidden = !e.querySelector('input:checked'); });
+    form.addEventListener('pointerdown', () => { peloToque = true; });
+    form.addEventListener('keydown', ev => {
+      peloToque = false;
+      if (ev.key === 'Enter' && ev.target.matches('input')) { ev.preventDefault(); segue(etapas.findIndex(e => e.contains(ev.target))); }
+    });
+    form.addEventListener('change', botoesSegue);
+    form.addEventListener('click', ev => {
+      const i = etapas.findIndex(e => e.contains(ev.target));
+      if (ev.target.matches('input') && peloToque) { clearTimeout(espera); espera = setTimeout(segue, 220, i); }
+      if (ev.target.closest('[data-segue]')) segue(i);
+      if (ev.target.closest('[data-volta]')) { clearTimeout(espera); mostra(i - 1); }
+      if (ev.target.closest('[data-recomeca]')) { form.reset(); botoesSegue(); mostra(0); }
+    });
+    form.addEventListener('submit', ev => ev.preventDefault());
+  </script>
+</body>
+</html>
