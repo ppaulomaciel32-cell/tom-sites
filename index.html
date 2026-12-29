@@ -3,174 +3,561 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Tom Sites · Sites prontos para o seu domínio</title>
-  <meta name="description" content="Tom Sites: 244 modelos de sites com código e prompt para IA. Escolha, troque o texto e publique no seu domínio. Planos de 1 mês, 3 meses e 1 ano.">
-  <meta name="theme-color" content="#2a2521">
+  <title>Tom Sites · Seu melhor vendedor não dorme</title>
+  <meta name="description" content="244 modelos de site com código e prompt para IA. Escolha, troque o texto e publique no seu domínio. Planos de 1 mês, 3 meses e 1 ano.">
+  <meta name="theme-color" content="#040404">
+  <meta property="og:title" content="Tom Sites · Seu melhor vendedor não dorme">
+  <meta property="og:description" content="244 modelos de site para trocar o texto e publicar no seu domínio.">
   <link rel="icon" href="./marca.svg" type="image/svg+xml">
-  <!-- primeira pintura: a página já no grafite e o título no lugar. A folha do site vem em <link> (segura a pintura
-       até chegar), nunca pelo JS. O que entra por marco só se esconde com o JS no ar (classe .js); se ele não subir em
+  <!-- primeira pintura: o preto da página e o topo já no lugar, a folha do site em <link> (segura a pintura até
+       chegar), nunca pelo JS. O que entra ao carregar só se esconde com o JS no ar (classe .js); se ele não subir em
        4 s, a trava cai e a página aparece inteira. -->
   <script>
     (function () {
       var d = document.documentElement;
       d.classList.add('js');
+      // a cor da luz: a brasa da marca, ou o verde do desenho original (?tema=verde)
+      var tema = (location.search.match(/[?&]tema=([a-z]+)/) || [])[1];
+      if (tema === 'verde') d.classList.add('tema-verde');
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
-      setTimeout(function () { if (!window.__magmaViva) d.classList.remove('js'); }, 4000);
+      if (matchMedia('(hover: none)').matches) d.classList.add('toque');
+      // barra de rolagem que ocupa largura: a nativa some desde a primeira pintura e a própria entra no lugar
+      var sonda = document.createElement('div');
+      sonda.style.cssText = 'position:absolute;top:-200px;width:100px;height:100px;overflow:scroll';
+      d.appendChild(sonda);
+      if (sonda.offsetWidth - sonda.clientWidth > 0) d.classList.add('barra-larga');
+      d.removeChild(sonda);
+      setTimeout(function () { if (!window.__tomVivo) { d.classList.remove('js'); d.classList.add('assentou'); } }, 4000);
     })();
   </script>
-  <style>html{color:#f5eee8;background:#2a2521}body{margin:0}.js .marco{opacity:0}</style>
-  <script type="module" crossorigin src="./assets/index-CPfg3cX_.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BMPU-Jjm.css">
+  <style>html{color:#f2f3ef;background:#040404}body{margin:0}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
+  <script type="module" crossorigin src="./assets/index-C2RGCsm_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DB_Lq-m_.css">
 </head>
 <body>
-  <a class="pular" href="#obras-titulo" data-abre="obras">Pular para a lista de sites</a>
-  <canvas class="palco" aria-hidden="true"></canvas>
+  <a class="pular" href="#prova">Pular para o conteúdo</a>
 
-  <header class="barra">
-  <a class="marca" href="#" data-vai="topo" aria-label="tom sites, voltar ao início">tom sites<span class="marca-ponto" aria-hidden="true"></span></a>
-  <nav class="barra-acoes" aria-label="Principal">
-    <button class="pilula pilula-brasa" type="button" data-abre="contato">Garantir acesso</button>
-    <button class="pilula pilula-clara" type="button" data-abre="menu" aria-haspopup="dialog">Menu</button>
-  </nav>
+  <!-- a tela da fita. No toque ela anda dentro da página, segurada por estas duas caixas (gl/ancora.js) -->
+  <div class="palco-trilho" aria-hidden="true"><div class="palco-base"><canvas class="palco" data-palco></canvas></div></div>
+
+  <header class="topo" data-topo>
+  <div class="topo__barra">
+    <a class="topo__marca marca" href="#topo" data-ir="topo" aria-label="tom sites, voltar ao início"><span class="marca__nome">tom sites</span><i class="marca__ponto" aria-hidden="true"></i></a>
+    <nav class="topo__nav" aria-label="Seções">
+      <a href="#modelos">Modelos</a>
+      <a href="#como">Como funciona</a>
+      <a href="#precos">Planos</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="topo__acoes">
+      <a class="botao botao--claro topo__vendas" href="#precos">Garantir acesso</a>
+      <button class="topo__menu" type="button" data-menu-abre aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
 </header>
 
+<div class="menu" id="menu" data-menu hidden role="dialog" aria-modal="true" aria-label="Menu" data-lenis-prevent>
+  <div class="menu__painel">
+    <div class="menu__topo">
+      <span class="marca" aria-hidden="true"><span class="marca__nome">tom sites</span><i class="marca__ponto" aria-hidden="true"></i></span>
+      <button class="menu__fecha" type="button" data-menu-fecha>Fechar</button>
+    </div>
+    <nav class="menu__links" aria-label="Seções">
+      <a href="#modelos">Modelos</a>
+      <a href="#como">Como funciona</a>
+      <a href="#precos">Planos</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <div class="menu__acoes">
+      <a class="botao botao--luz menu__cta" href="#precos">Ver os planos</a>
+      <a class="botao botao--contorno menu__cta" href="#fecho" data-zap="Olá! Vim pelo site da Tom Sites e quero saber mais.">Falar no WhatsApp</a>
+    </div>
+  </div>
+</div>
 
-  <main class="trilho">
-    <section class="hero" aria-label="Apresentação">
-  <h1 class="hero-titulo">
-    <span class="hero-linha">Prazer, <em>Tom</em>.</span>
-    <span class="hero-linha"><em>Sites</em> prontos.</span>
-  </h1>
-  <p class="hero-lado hero-esq">Cada card deste poço é um site de verdade, pronto para trocar o texto e publicar.</p>
-  <p class="hero-lado hero-dir">Você escolhe por quanto tempo quer a biblioteca e publica no seu próprio domínio.</p>
+
+  <main id="conteudo">
+    <!-- As oito cartas: cada uma pousa na vaga de mesma posição em modelos.html -->
+<div class="baralho" aria-hidden="true">
+  <figure class="carta" data-modelo="beauty-interactive" data-ramo="Cosméticos e perfumes"><img src="./m/beauty-interactive.webp" width="480" height="640" alt="" decoding="async"></figure>
+  <figure class="carta" data-modelo="advogado-premium" data-ramo="Escritório de advocacia"><img src="./m/advogado-premium.webp" width="480" height="640" alt="" decoding="async"></figure>
+  <figure class="carta" data-modelo="brigadeiro-3d" data-ramo="Confeitaria e doces"><img src="./m/brigadeiro-3d.webp" width="480" height="640" alt="" decoding="async"></figure>
+  <figure class="carta" data-modelo="running-black" data-ramo="Corrida e treino"><img src="./m/running-black.webp" width="480" height="640" alt="" decoding="async"></figure>
+  <figure class="carta" data-modelo="spa-relax" data-ramo="Spa e bem-estar"><img src="./m/spa-relax.webp" width="480" height="640" alt="" decoding="async"></figure>
+  <figure class="carta" data-modelo="financas-tradicional" data-ramo="Finanças e investimentos"><img src="./m/financas-tradicional.webp" width="480" height="640" alt="" decoding="async"></figure>
+  <figure class="carta" data-modelo="creatine-interactive" data-ramo="Suplementos"><img src="./m/creatine-interactive.webp" width="480" height="640" alt="" decoding="async"></figure>
+  <figure class="carta" data-modelo="agencia-texturizada" data-ramo="Agência e produtora"><img src="./m/agencia-texturizada.webp" width="480" height="640" alt="" decoding="async"></figure>
+</div>
+
+    <section class="hero" id="topo" data-hero>
+  <div class="hero__chamada">
+    <p class="hero__selo" data-entra data-escuro><i aria-hidden="true"></i><span>244 modelos com o código incluso</span></p>
+    <h1 class="hero__titulo" data-escuro><span class="linha" data-entra>Seu melhor vendedor</span><span class="linha" data-entra>não dorme</span></h1>
+    <p class="hero__sub" data-entra data-escuro>Sites prontos que mostram, convencem e chamam no WhatsApp.</p>
+    <div class="hero__botoes" data-entra data-escuro>
+      <a class="botao botao--luz" href="#precos">Quero meu site</a>
+      <a class="botao botao--contorno" href="#modelos">Ver os modelos</a>
+    </div>
+  </div>
+
+  <div class="hero__card vidro" data-vidro="forte" data-entra>
+    <div class="vidro__miolo">
+      <img class="hero__foto" src="./img/hero-foto-1536.webp" srcset="./img/hero-foto-900.webp 900w, ./img/hero-foto-1536.webp 1536w" sizes="(max-width: 760px) 100vw, 56vw" width="1536" height="1024" alt="Uma mulher no sofá, à noite, olhando o celular" fetchpriority="high">
+      <div class="hero__rotulo">
+        <span class="hero__robo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M3.5 9h17M6.8 6.8h.01M9.4 6.8h.01"/></svg></span>
+        Seu site novo
+      </div>
+      <div class="composer" data-composer>
+        <p class="composer__texto"><span class="oculto">Exemplo de pedido: </span><span data-digita>Quero um site para a minha confeitaria</span><i class="composer__cursor" aria-hidden="true"></i></p>
+        <div class="composer__linha">
+          <a class="composer__redondo" href="#como" aria-label="Ver como trocar textos e fotos" data-dica="Trocar textos e fotos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+          <a class="composer__redondo" href="#ramos" aria-label="Ver os modelos por ramo" data-dica="Ver por ramo"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg></a>
+          <a class="composer__voz" href="#solucoes" data-aba-alvo="2" aria-label="Ver os modelos no celular"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.6"/><path d="M11 17.8h2"/></svg>No celular</a>
+          <button class="composer__enviar" type="button" data-abre-digitado aria-label="Abrir o modelo desse ramo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </div>
+      </div>
+      <p class="hero__legenda"><span class="hero__legenda-pre">Quer ver na prática? </span>Abra um <a href="#modelos">modelo pronto</a></p>
+    </div>
+  </div>
+</section>
+
+    <section class="leque secao" id="leque" data-leque>
+  <div class="miolo-secao leque__miolo">
+    <h2 class="titulo leque__titulo" data-entra data-escuro><span class="linha">Modelo pronto,</span><span class="linha">site no ar.</span></h2>
+    <div class="leque__vaga" data-vaga="leque">
+      <span class="balao balao--rosa leque__balao-a" data-balao>Cosméticos</span>
+      <span class="balao balao--limao leque__balao-b" data-balao>Suplementos</span>
+    </div>
+    <p class="leque__apoio apoio" data-entra data-escuro>São páginas reais da biblioteca. Você recebe o mesmo HTML, troca o texto e as fotos e publica no seu domínio.</p>
+    <div class="leque__botoes" data-entra data-escuro>
+      <a class="botao botao--luz" href="#modelos">Ver os modelos</a>
+      <a class="botao botao--contorno" href="#precos">Ver os planos</a>
+    </div>
+  </div>
+</section>
+
+    <section class="prova secao" id="prova" data-prova>
+  <div class="miolo-secao">
+    <div class="prova__pilha" data-vaga="pilha"></div>
+    <h2 class="prova__frase" data-frase data-escuro>O site atende cada visita na hora, <span class="frase__cinza" data-escuro="5.5">até a que chega de madrugada.</span> Ele mostra o que você vende, tira a dúvida e já abre o WhatsApp, <span class="frase__cinza" data-escuro="5.5">mesmo quando não tem ninguém na loja.</span></h2>
+
+    <div class="prova__barra vidro" data-vidro data-entra>
+      <div class="vidro__miolo">
+        <div class="prova__rostos" aria-hidden="true">
+          <img src="./m/beauty-interactive-p.webp" alt="" width="64" height="64" loading="lazy">
+          <img src="./m/financas-tradicional-p.webp" alt="" width="64" height="64" loading="lazy">
+          <img src="./m/spa-relax-p.webp" alt="" width="64" height="64" loading="lazy">
+          <img src="./m/creatine-interactive-p.webp" alt="" width="64" height="64" loading="lazy">
+        </div>
+        <p class="prova__chamada" data-escuro><strong>Seu site pronto para editar.</strong> <span>Sem começar do zero.</span></p>
+        <a class="botao botao--claro prova__botao" href="#precos">Ver os planos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section class="modelos secao" id="modelos" data-modelos>
+  <div class="miolo-secao modelos__grade">
+    <div class="modelos__texto">
+      <h2 class="titulo" data-entra data-escuro><span class="linha">Um modelo para</span><span class="linha">cada negócio</span></h2>
+      <p class="modelos__apoio apoio" data-entra data-escuro>Estes são oito dos 244. Toque em um para ver o site rodando no celular.</p>
+      <div class="abas" role="tablist" aria-label="Modelos ou o que vem" data-entra data-escuro>
+        <button class="aba" role="tab" type="button" id="aba-modelos" aria-controls="painel-modelos" aria-selected="true"><span class="aba__nome">Modelos</span><span class="aba__cheia" aria-hidden="true">Modelos</span></button>
+        <button class="aba" role="tab" type="button" id="aba-vem" aria-controls="painel-vem" aria-selected="false" tabindex="-1"><span class="aba__nome">O que vem no plano</span><span class="aba__cheia" aria-hidden="true">O que vem no plano</span></button>
+      </div>
+    </div>
+    <div class="pasta vidro" data-vidro="forte" data-pasta>
+      <div class="vidro__miolo">
+        <div class="pasta__painel" id="painel-modelos" role="tabpanel" aria-labelledby="aba-modelos">
+          <ul class="vagas" data-vaga="grade">
+            <li><button class="vaga" type="button" data-modelo="beauty-interactive"><span class="vaga__lugar" data-slot></span><strong>Beauty Interactive</strong><span class="vaga__ramo">Cosméticos e perfumes</span></button></li>
+            <li><button class="vaga" type="button" data-modelo="advogado-premium"><span class="vaga__lugar" data-slot></span><strong>Advogado Premium</strong><span class="vaga__ramo">Escritório de advocacia</span></button></li>
+            <li><button class="vaga" type="button" data-modelo="brigadeiro-3d"><span class="vaga__lugar" data-slot></span><strong>Brigadeiro 3D</strong><span class="vaga__ramo">Confeitaria e doces</span></button></li>
+            <li><button class="vaga" type="button" data-modelo="running-black"><span class="vaga__lugar" data-slot></span><strong>Running Black</strong><span class="vaga__ramo">Corrida e treino</span></button></li>
+            <li><button class="vaga" type="button" data-modelo="spa-relax"><span class="vaga__lugar" data-slot></span><strong>SPA Relax</strong><span class="vaga__ramo">Spa e bem-estar</span></button></li>
+            <li><button class="vaga" type="button" data-modelo="financas-tradicional"><span class="vaga__lugar" data-slot></span><strong>Finanças Tradicional</strong><span class="vaga__ramo">Finanças e investimentos</span></button></li>
+            <li><button class="vaga" type="button" data-modelo="creatine-interactive"><span class="vaga__lugar" data-slot></span><strong>Creatine Interactive</strong><span class="vaga__ramo">Suplementos</span></button></li>
+            <li><button class="vaga" type="button" data-modelo="agencia-texturizada"><span class="vaga__lugar" data-slot></span><strong>Agência Texturizada</strong><span class="vaga__ramo">Agência e produtora</span></button></li>
+          </ul>
+        </div>
+        <div class="pasta__painel" id="painel-vem" role="tabpanel" aria-labelledby="aba-vem" hidden>
+          <dl class="vem">
+            <div><dt>Páginas completas</dt><i></i><dd>74</dd><p>Vendas, lançamento e institucional</p></div>
+            <div><dt>Heros</dt><i></i><dd>45</dd><p>A primeira tela do site, pronta</p></div>
+            <div><dt>Seções</dt><i></i><dd>59</dd><p>Para montar a página do seu jeito</p></div>
+            <div><dt>Fundos animados</dt><i></i><dd>39</dd><p>Movimento atrás do texto</p></div>
+            <div><dt>Prompts para IA</dt><i></i><dd>166</dd><p>A IA refaz o visual com o seu texto</p></div>
+            <div><dt>E também</dt><p>Sites para bio, portfólios, elementos 3D e o passo a passo para publicar</p></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section class="onda" id="ramos" data-onda aria-label="Mais modelos">
+  <div class="onda__fileira onda__fileira--cima" data-fileira="-1"></div>
+  <div class="onda__miolo">
+    <h2 class="titulo" data-entra data-escuro><span class="linha">O seu ramo</span><span class="linha onda__leve">está aqui</span></h2>
+    <p class="onda__apoio apoio" data-entra data-escuro>De advocacia a suplementos. Toque em um site para ver rodando.</p>
+  </div>
+  <div class="onda__fileira onda__fileira--baixo" data-fileira="1"></div>
+</section>
+
+    <section class="colecao secao" id="colecao" aria-labelledby="colecao-titulo">
+  <div class="miolo-secao">
+    <div class="colecao__cabeca">
+      <h2 class="titulo" id="colecao-titulo" data-entra data-escuro><span class="linha">O site que você vê</span><span class="linha">é o que você leva.</span></h2>
+      <span class="balao balao--limao colecao__balao" data-balao-solto>HTML incluso</span>
+    </div>
+    <div class="colecao__palco" data-entra data-colecao>
+      <div class="colecao__fotos">
+        <figure class="colecao__foto is-ativa" data-modelo="beauty-interactive" data-nome-modelo="Beauty Interactive" data-ramo="Cosméticos e perfumes" style="--cor: #c8102e"><picture><source media="(max-width: 760px)" srcset="./m/beauty-interactive.webp" width="480" height="640"><img src="./c/beauty-interactive-1600.webp" srcset="./c/beauty-interactive-900.webp 900w, ./c/beauty-interactive-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 1200px" width="1600" height="920" alt="Modelo Beauty Interactive, cosméticos e perfumes, aberto no computador" loading="lazy" decoding="async"></picture></figure>
+        <figure class="colecao__foto" data-modelo="brigadeiro-3d" data-nome-modelo="Brigadeiro 3D" data-ramo="Confeitaria e doces" style="--cor: #dcc1a0"><picture><source media="(max-width: 760px)" srcset="./m/brigadeiro-3d.webp" width="480" height="640"><img src="./c/brigadeiro-3d-1600.webp" srcset="./c/brigadeiro-3d-900.webp 900w, ./c/brigadeiro-3d-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 1200px" width="1600" height="920" alt="Modelo Brigadeiro 3D, confeitaria e doces, aberto no computador" loading="lazy" decoding="async"></picture></figure>
+        <figure class="colecao__foto" data-modelo="advogado-premium" data-nome-modelo="Advogado Premium" data-ramo="Escritório de advocacia" style="--cor: #161616"><picture><source media="(max-width: 760px)" srcset="./m/advogado-premium.webp" width="480" height="640"><img src="./c/advogado-premium-1600.webp" srcset="./c/advogado-premium-900.webp 900w, ./c/advogado-premium-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 1200px" width="1600" height="920" alt="Modelo Advogado Premium, escritório de advocacia, aberto no computador" loading="lazy" decoding="async"></picture></figure>
+        <figure class="colecao__foto" data-modelo="spa-relax" data-nome-modelo="SPA Relax" data-ramo="Spa e bem-estar" style="--cor: #5d6b3c"><picture><source media="(max-width: 760px)" srcset="./m/spa-relax.webp" width="480" height="640"><img src="./c/spa-relax-1600.webp" srcset="./c/spa-relax-900.webp 900w, ./c/spa-relax-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 1200px" width="1600" height="920" alt="Modelo SPA Relax, spa e bem-estar, aberto no computador" loading="lazy" decoding="async"></picture></figure>
+        <figure class="colecao__foto" data-modelo="creatine-interactive" data-nome-modelo="Creatine Interactive" data-ramo="Suplementos" style="--cor: #f6cfae"><picture><source media="(max-width: 760px)" srcset="./m/creatine-interactive.webp" width="480" height="640"><img src="./c/creatine-interactive-1600.webp" srcset="./c/creatine-interactive-900.webp 900w, ./c/creatine-interactive-1600.webp 1600w" sizes="(max-width: 760px) 100vw, 1200px" width="1600" height="920" alt="Modelo Creatine Interactive, suplementos, aberto no computador" loading="lazy" decoding="async"></picture></figure>
+      </div>
+      <div class="colecao__barra">
+        <p class="colecao__nome" aria-live="off"><i data-colecao-cor></i><strong data-colecao-nome>Beauty Interactive</strong> <span data-colecao-ramo>Cosméticos e perfumes</span></p>
+        <button class="botao botao--claro colecao__ver" type="button" data-colecao-ver>Ver este modelo</button>
+        <div class="colecao__setas">
+          <button class="seta" type="button" data-anterior aria-label="Modelo anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="seta" type="button" data-proximo aria-label="Próximo modelo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section class="como secao" id="como" data-como>
+  <div class="miolo-secao">
+    <header class="como__cabeca">
+      <h2 class="titulo" data-entra data-escuro><span class="linha">No ar em</span><span class="linha">três passos</span></h2>
+      <p class="como__sub apoio" data-entra data-escuro>Com o passo a passo aberto do lado.</p>
+    </header>
+
+    <ol class="como__passos">
+      <li class="passo vidro" data-vidro data-entra data-passo="escolha">
+        <div class="vidro__miolo">
+          <div class="passo__tela" aria-hidden="true">
+            <div class="escolha">
+              <img src="./m/arquiteto-minimalista-p.webp" alt="" width="240" height="320" loading="lazy">
+              <img src="./m/spa-relax-p.webp" alt="" width="240" height="320" loading="lazy">
+              <img src="./m/financas-tradicional-p.webp" alt="" width="240" height="320" loading="lazy">
+              <i class="escolha__aro"></i>
+            </div>
+          </div>
+          <h3 class="passo__titulo">Escolha o modelo</h3>
+          <p class="passo__texto">Procure pelo seu ramo ou pelo visual. Abra, role e veja como ele se mexe.</p>
+        </div>
+      </li>
+      <li class="passo vidro" data-vidro data-entra data-passo="arquivos">
+        <div class="vidro__miolo">
+          <div class="passo__tela" aria-hidden="true">
+            <ul class="arquivos">
+              <li class="arquivo"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span class="arquivo__nome">Seus textos</span><span class="arquivo__estado" data-estado>Pronto</span><i class="arquivo__barra"><b></b></i></li>
+              <li class="arquivo"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m5 17 5-5 3.5 3.5L16 13l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span class="arquivo__nome">Suas fotos</span><span class="arquivo__estado" data-estado>Pronto</span><i class="arquivo__barra"><b></b></i></li>
+              <li class="arquivo"><svg viewBox="0 0 24 24"><path d="M12 4c-4.700 0-8.300 3.200-8.300 7.300 0 2.200 1 4.100 2.600 5.400l-.6 3.300 3.500-1.800c.9.200 1.800.3 2.800.3 4.700 0 8.300-3.200 8.300-7.200S16.700 4 12 4z" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linejoin="round"/></svg><span class="arquivo__nome">Seu WhatsApp</span><span class="arquivo__estado" data-estado>Pronto</span><i class="arquivo__barra"><b></b></i></li>
+            </ul>
+          </div>
+          <h3 class="passo__titulo">Troque o texto</h3>
+          <p class="passo__texto">Mude direto no arquivo ou use o prompt para uma IA escrever com os seus dados.</p>
+        </div>
+      </li>
+      <li class="passo vidro" data-vidro data-entra data-passo="ligado">
+        <div class="vidro__miolo">
+          <div class="passo__tela" aria-hidden="true">
+            <div class="chave">
+              <span class="chave__trilho"><i></i></span>
+              <span class="chave__rotulo">Site no ar</span>
+            </div>
+            <p class="chave__estado"><i></i><span>seunegocio.com.br</span></p>
+          </div>
+          <h3 class="passo__titulo">Publique</h3>
+          <p class="passo__texto">No seu domínio e na hospedagem que você preferir.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+    <div class="preso" data-preso data-teto>
+<section class="conversa" id="solucoes" data-conversa data-cena aria-label="Demonstração: quatro modelos rodando no celular">
+  <div class="conversa__palco">
+    <div class="conversa__texto">
+      <h2 class="titulo conversa__titulo" data-escuro><span class="linha">Bonito no celular,</span><span class="linha">onde o cliente vê</span></h2>
+      <nav class="abas" aria-label="Modelos na demonstração">
+        <a class="aba" href="#solucoes" data-aba-alvo="0" aria-current="true"><span class="aba__nome">Advocacia</span><span class="aba__cheia" aria-hidden="true">Advocacia</span></a>
+        <a class="aba" href="#solucoes" data-aba-alvo="1"><span class="aba__nome">Cosméticos</span><span class="aba__cheia" aria-hidden="true">Cosméticos</span></a>
+        <a class="aba" href="#solucoes" data-aba-alvo="2"><span class="aba__nome">Confeitaria</span><span class="aba__cheia" aria-hidden="true">Confeitaria</span></a>
+        <a class="aba" href="#solucoes" data-aba-alvo="3"><span class="aba__nome">Corrida</span><span class="aba__cheia" aria-hidden="true">Corrida</span></a>
+      </nav>
+      <div class="faces conversa__descricao" data-escuro>
+        <p class="face">O nome do advogado em letras gigantes atrás do retrato. As áreas de atuação e o contato já estão montados.</p>
+        <p class="face">Os produtos aparecem enquanto a pessoa desce a página, com o botão de comprar sempre no topo.</p>
+        <p class="face">O brigadeiro é feito na frente do cliente, e o botão de encomenda fica à mão.</p>
+        <p class="face">O atleta abre a página, a chamada vai direto ao ponto e os treinos vêm explicados logo abaixo.</p>
+      </div>
+    </div>
+
+    <div class="conversa__celular vidro" data-vidro="forte">
+      <div class="vidro__miolo celular">
+        <div class="faces celular__cabeca">
+          <div class="face contato"><span class="contato__foto">A</span><span><strong>Advogado Premium</strong><em>modelo 24</em></span></div>
+          <div class="face contato"><span class="contato__foto">B</span><span><strong>Beauty Interactive</strong><em>modelo 33</em></span></div>
+          <div class="face contato"><span class="contato__foto">B</span><span><strong>Brigadeiro 3D</strong><em>modelo 60</em></span></div>
+          <div class="face contato"><span class="contato__foto">R</span><span><strong>Running Black</strong><em>modelo 96</em></span></div>
+        </div>
+        <div class="telas" data-telas>
+          <figure class="tela-site"><video muted loop playsinline preload="none" poster="./m/advogado-premium.webp" src="./m/advogado-premium.mp4" aria-label="O modelo Advogado Premium rolando no celular"></video></figure>
+          <figure class="tela-site"><video muted loop playsinline preload="none" poster="./m/beauty-interactive.webp" src="./m/beauty-interactive.mp4" aria-label="O modelo Beauty Interactive rolando no celular"></video></figure>
+          <figure class="tela-site"><video muted loop playsinline preload="none" poster="./m/brigadeiro-3d.webp" src="./m/brigadeiro-3d.mp4" aria-label="O modelo Brigadeiro 3D rolando no celular"></video></figure>
+          <figure class="tela-site"><video muted loop playsinline preload="none" poster="./m/running-black.webp" src="./m/running-black.mp4" aria-label="O modelo Running Black rolando no celular"></video></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+    <section class="clientes secao" id="situacoes" data-clientes>
+  <div class="miolo-secao">
+    <h2 class="titulo clientes__titulo" data-entra data-escuro><span class="linha">Você fecha a porta.</span><span class="linha">O site continua vendendo.</span></h2>
+    <ul class="clientes__trilho">
+      <li class="cliente vidro" data-vidro data-entra>
+        <div class="vidro__miolo">
+          <div class="cliente__foto"><img src="./img/cliente-helena-800.webp" srcset="./img/cliente-helena-520.webp 520w, ./img/cliente-helena-800.webp 800w" sizes="(max-width: 760px) 82vw, 30vw" width="800" height="1200" alt="Uma mulher num consultório vazio, à noite, com o celular na mão" loading="lazy" data-paralaxe></div>
+          <p class="cliente__quem"><strong>Para quem tem clínica</strong></p>
+          <p class="cliente__frase">O paciente procura de noite, no celular. O site mostra os tratamentos e leva direto para a conversa.</p>
+          <p class="cliente__numero"><b class="num">24 h</b><span>no ar, com a porta fechada</span></p>
+          <button class="cliente__ver" type="button" data-abre-modelo="raizes-3d">Ver o modelo Raízes 3D</button>
+        </div>
+      </li>
+      <li class="cliente vidro" data-vidro data-entra>
+        <div class="vidro__miolo">
+          <div class="cliente__foto"><img src="./img/cliente-rafael-800.webp" srcset="./img/cliente-rafael-520.webp 520w, ./img/cliente-rafael-800.webp 800w" sizes="(max-width: 760px) 82vw, 30vw" width="800" height="1200" alt="Um homem no balcão de uma loja fechada, à noite, olhando o celular" loading="lazy" data-paralaxe></div>
+          <p class="cliente__quem"><strong>Para quem tem loja</strong></p>
+          <p class="cliente__frase">A pessoa gostou de madrugada? O produto está na tela, e o botão de pedir está do lado.</p>
+          <p class="cliente__numero"><b class="num">1 toque</b><span>do site para o seu WhatsApp</span></p>
+          <button class="cliente__ver" type="button" data-abre-modelo="beauty-interactive">Ver o modelo Beauty Interactive</button>
+        </div>
+      </li>
+      <li class="cliente vidro" data-vidro data-entra>
+        <div class="vidro__miolo">
+          <div class="cliente__foto"><img src="./img/cliente-marina-800.webp" srcset="./img/cliente-marina-520.webp 520w, ./img/cliente-marina-800.webp 800w" sizes="(max-width: 760px) 82vw, 30vw" width="800" height="1200" alt="Uma mulher no carro, à noite, sorrindo para o celular" loading="lazy" data-paralaxe></div>
+          <p class="cliente__quem"><strong>Para quem atende fora</strong></p>
+          <p class="cliente__frase">Entre uma obra e outra, é o site que apresenta os projetos. O cliente chega na conversa sabendo o que quer.</p>
+          <p class="cliente__numero"><b class="num">244</b><span>modelos para escolher o seu</span></p>
+          <button class="cliente__ver" type="button" data-abre-modelo="arquiteto-minimalista">Ver o modelo Arquiteto Minimalista</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+    <section class="precos secao" id="precos" data-precos>
+  <div class="miolo-secao">
+    <header class="precos__cabeca">
+      <h2 class="titulo" data-entra data-escuro><span class="linha">Escolha por</span><span class="linha">quanto tempo</span></h2>
+      <p class="precos__sub apoio" data-entra data-escuro>Todo plano abre a biblioteca inteira. O site que você já publicou continua no ar depois.</p>
+    </header>
+
+    <ul class="planos">
+      <li class="plano vidro" data-vidro data-entra>
+        <div class="vidro__miolo">
+          <h3 class="plano__nome">1 mês</h3>
+          <p class="plano__para">Para publicar um site agora</p>
+          <p class="plano__preco"><span class="oculto" data-preco-texto>R$ 97</span><span class="preco" aria-hidden="true"><span class="preco__moeda">R$</span><span class="preco__valor" data-preco>97</span></span></p>
+          <p class="plano__cobranca" data-nota>Para conhecer a biblioteca</p>
+          <a class="botao botao--contorno plano__botao" href="#fecho" data-plano>Quero 1 mês</a>
+          <ul class="plano__itens">
+            <li>Acesso por 1 mês</li>
+            <li>Os 244 modelos com código</li>
+            <li>166 prompts para IA</li>
+            <li>Passo a passo para publicar</li>
+          </ul>
+        </div>
+      </li>
+      <li class="plano vidro" data-vidro data-entra>
+        <div class="vidro__miolo">
+          <h3 class="plano__nome">3 meses</h3>
+          <p class="plano__para">Para testar com calma</p>
+          <p class="plano__preco"><span class="oculto" data-preco-texto>R$ 147</span><span class="preco" aria-hidden="true"><span class="preco__moeda">R$</span><span class="preco__valor" data-preco>147</span></span></p>
+          <p class="plano__cobranca" data-nota>Dá R$ 49 por mês</p>
+          <a class="botao botao--contorno plano__botao" href="#fecho" data-plano>Quero 3 meses</a>
+          <ul class="plano__itens">
+            <li>Acesso por 3 meses</li>
+            <li>Os 244 modelos com código</li>
+            <li>166 prompts para IA</li>
+            <li>Passo a passo para publicar</li>
+          </ul>
+        </div>
+      </li>
+      <li class="plano plano--destaque vidro" data-vidro="forte" data-entra>
+        <div class="vidro__miolo">
+          <h3 class="plano__nome">1 ano <span class="plano__selo">Melhor preço por mês</span></h3>
+          <p class="plano__para">Para usar o ano todo</p>
+          <p class="plano__preco"><span class="oculto" data-preco-texto>R$ 197</span><span class="preco" aria-hidden="true"><span class="preco__moeda">R$</span><span class="preco__valor" data-preco>197</span></span></p>
+          <p class="plano__cobranca" data-nota>Dá R$ 16,42 por mês</p>
+          <a class="botao botao--luz plano__botao" href="#fecho" data-plano>Quero 1 ano</a>
+          <ul class="plano__itens">
+            <li>Acesso por 1 ano</li>
+            <li>Os 244 modelos com código</li>
+            <li>166 prompts para IA</li>
+            <li>Passo a passo para publicar</li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+    <p class="precos__pago apoio" data-pagamento data-escuro hidden>Pix ou cartão, na página da InfinitePay. No cartão, a taxa e as parcelas aparecem antes de você pagar.<br><strong>Já pagou?</strong> <a href="#fecho" data-zap="Oi! Acabei de pagar o meu plano da Tom Sites. Vou mandar aqui o comprovante e o e-mail para o meu acesso.">Mande o comprovante no WhatsApp</a> e a gente libera o seu acesso.</p>
+  </div>
+</section>
+
+    <section class="faixa" aria-label="Seu site no ar">
+  <div class="faixa__bloco" data-faixa>
+    <div class="faixa__trilho" aria-hidden="true">
+      <span>Seu site no ar</span><img src="./m/brigadeiro-3d-p.webp" width="96" height="96" alt="" loading="lazy"><span>Confeitaria</span><img src="./m/advogado-premium-p.webp" width="96" height="96" alt="" loading="lazy"><span>Advocacia</span><img src="./m/spa-relax-p.webp" width="96" height="96" alt="" loading="lazy"><span>Spa</span><img src="./m/beauty-interactive-p.webp" width="96" height="96" alt="" loading="lazy"><span>Cosméticos</span><img src="./m/running-black-p.webp" width="96" height="96" alt="" loading="lazy">
+      <span>Seu site no ar</span><img src="./m/brigadeiro-3d-p.webp" width="96" height="96" alt="" loading="lazy"><span>Confeitaria</span><img src="./m/advogado-premium-p.webp" width="96" height="96" alt="" loading="lazy"><span>Advocacia</span><img src="./m/spa-relax-p.webp" width="96" height="96" alt="" loading="lazy"><span>Spa</span><img src="./m/beauty-interactive-p.webp" width="96" height="96" alt="" loading="lazy"><span>Cosméticos</span><img src="./m/running-black-p.webp" width="96" height="96" alt="" loading="lazy">
+    </div>
+    <p class="oculto">Seu site no ar: confeitaria, advocacia, spa, cosméticos e corrida.</p>
+    <div class="faixa__chao" data-chao aria-hidden="true"></div>
+  </div>
+</section>
+
+    <section class="pedir" id="pedir" aria-label="Falar no WhatsApp ou descobrir o seu modelo">
+  <article class="fim fim--foto" data-entra>
+    <img class="fim__fundo" src="./img/agende-celular-1000.webp" width="1000" height="1000" alt="" loading="lazy" decoding="async">
+    <h2>Peça pelo <br>WhatsApp</h2>
+    <p>Mande o seu ramo e o modelo que você gostou. A conversa já abre com a mensagem pronta.</p>
+    <a class="botao botao--claro" href="#precos" data-zap="Olá! Vim pelo site da Tom Sites e quero um site para o meu negócio.">Chamar no WhatsApp</a>
+  </article>
+  <article class="fim fim--claro" data-entra>
+    <img class="fim__produto" src="./m/brigadeiro-3d.webp" width="480" height="640" alt="Modelo Brigadeiro 3D, de confeitaria, no celular" loading="lazy" decoding="async">
+    <h2>Não sabe qual <br>escolher?</h2>
+    <p>Responda umas perguntas rápidas e veja quais modelos combinam com o seu negócio.</p>
+    <a class="botao fim__escuro" href="./qual-site/">Descobrir o meu</a>
+  </article>
+</section>
+
+    <section class="duvidas secao" id="duvidas" data-duvidas>
+  <div class="miolo-secao duvidas__grade">
+    <div class="duvidas__texto">
+      <h2 class="titulo" data-entra data-escuro><span class="linha">Perguntas de</span><span class="linha">quem vai comprar</span></h2>
+      <p class="duvidas__apoio apoio" data-entra data-escuro>Não achou a sua? <a href="#fecho" data-zap="Olá! Tenho uma dúvida sobre a Tom Sites.">Pergunte no WhatsApp</a>.</p>
+    </div>
+
+    <ul class="duvidas__lista" data-entra>
+      <li class="duvida is-aberta">
+        <h3><button class="duvida__pergunta" type="button" id="duvida-1" aria-expanded="true" aria-controls="resposta-1">Preciso saber programar?</button></h3>
+        <div class="duvida__resposta" id="resposta-1" role="region" aria-labelledby="duvida-1">
+          <div class="duvida__dobra"><p class="duvida__balao"><span class="duvida__ding" aria-hidden="true">t.</span>Não para trocar textos e fotos: você muda direto no arquivo. Se preferir, use um dos 166 prompts e deixe uma IA escrever com os seus dados.</p></div>
+        </div>
+      </li>
+      <li class="duvida">
+        <h3><button class="duvida__pergunta" type="button" id="duvida-2" aria-expanded="false" aria-controls="resposta-2">O site sai do ar quando o plano acaba?</button></h3>
+        <div class="duvida__resposta" id="resposta-2" role="region" aria-labelledby="duvida-2" hidden>
+          <div class="duvida__dobra"><p class="duvida__balao"><span class="duvida__ding" aria-hidden="true">t.</span>Não. O que acaba é o acesso à biblioteca. O site que você já publicou continua no ar.</p></div>
+        </div>
+      </li>
+      <li class="duvida">
+        <h3><button class="duvida__pergunta" type="button" id="duvida-3" aria-expanded="false" aria-controls="resposta-3">Já vem com domínio e hospedagem?</button></h3>
+        <div class="duvida__resposta" id="resposta-3" role="region" aria-labelledby="duvida-3" hidden>
+          <div class="duvida__dobra"><p class="duvida__balao"><span class="duvida__ding" aria-hidden="true">t.</span>Não. Você contrata os dois na empresa que preferir. O passo a passo mostra como publicar em qualquer hospedagem.</p></div>
+        </div>
+      </li>
+      <li class="duvida">
+        <h3><button class="duvida__pergunta" type="button" id="duvida-4" aria-expanded="false" aria-controls="resposta-4">O que eu recebo?</button></h3>
+        <div class="duvida__resposta" id="resposta-4" role="region" aria-labelledby="duvida-4" hidden>
+          <div class="duvida__dobra"><p class="duvida__balao"><span class="duvida__ding" aria-hidden="true">t.</span>A biblioteca com 244 modelos: 74 páginas completas, 45 heros, 59 seções, 39 fundos animados, sites para bio, portfólios e elementos 3D.</p></div>
+        </div>
+      </li>
+      <li class="duvida">
+        <h3><button class="duvida__pergunta" type="button" id="duvida-5" aria-expanded="false" aria-controls="resposta-5">Como eu pago e recebo o acesso?</button></h3>
+        <div class="duvida__resposta" id="resposta-5" role="region" aria-labelledby="duvida-5" hidden>
+          <div class="duvida__dobra"><p class="duvida__balao"><span class="duvida__ding" aria-hidden="true">t.</span><span data-como-pagar>Toque no plano. O WhatsApp abre com a mensagem pronta, a gente combina o pagamento por lá e libera o seu acesso.</span></p></div>
+        </div>
+      </li>
+      <li class="duvida">
+        <h3><button class="duvida__pergunta" type="button" id="duvida-6" aria-expanded="false" aria-controls="resposta-6">Qual plano eu escolho?</button></h3>
+        <div class="duvida__resposta" id="resposta-6" role="region" aria-labelledby="duvida-6" hidden>
+          <div class="duvida__dobra"><p class="duvida__balao"><span class="duvida__ding" aria-hidden="true">t.</span>Os três abrem tudo. Um mês serve para quem já sabe que site quer. O de 1 ano tem o menor preço por mês.</p></div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+    <section class="fecho secao" id="fecho" data-fecho>
+  <div class="miolo-secao fecho__miolo">
+    <h2 class="titulo fecho__titulo" data-entra data-escuro><span class="linha">Seu próximo cliente</span><span class="linha">já está procurando</span></h2>
+    <p class="fecho__sub apoio" data-entra data-escuro>Conte o que você faz e veja por qual modelo começar.</p>
+
+    <div class="pedido" data-pedido data-entra>
+      <form class="pedido__form vidro" data-vidro novalidate>
+        <div class="vidro__miolo pedido__campo">
+          <label class="oculto" for="negocio">Qual é o seu negócio?</label>
+          <input id="negocio" name="negocio" type="text" placeholder="Qual é o seu negócio?" autocomplete="off" maxlength="80" aria-describedby="pedido-ajuda">
+          <button class="pedido__enviar" type="submit" aria-label="Ver o modelo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </div>
+      </form>
+      <p class="pedido__ajuda" id="pedido-ajuda" aria-live="polite">Ex.: clínica odontológica, confeitaria, barbearia</p>
+
+      <div class="pedido__resposta" data-resposta hidden>
+        <p class="pedido__balao pedido__balao--cliente" data-eco></p>
+        <div class="pedido__balao pedido__balao--ding"><span class="duvida__ding" aria-hidden="true">t.</span><span data-fala></span>
+          <button class="pedido__modelo" type="button" data-sugestao><img alt="" width="240" height="320"><span><strong></strong><em></em></span></button>
+        </div>
+        <div class="pedido__acoes">
+          <a class="botao botao--luz" href="#precos" data-pedir>Pedir no WhatsApp</a>
+          <button class="pedido__outra" type="button" data-de-novo>Escrever outro</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="fecho__vendas" data-entra>ou <a href="#precos">veja os planos</a></p>
+  </div>
 </section>
 
   </main>
-
-  <div class="pe">
-  <button class="pilula pilula-vidro pe-obras" type="button" data-abre="obras">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1.4"/><rect x="9.5" y="1.5" width="5" height="5" rx="1.4"/><rect x="1.5" y="9.5" width="5" height="5" rx="1.4"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.4"/></svg>
-    Todos os sites
-  </button>
-  <p class="pe-rotulo" data-loja-se="contatos">Fale com a gente</p>
-  <ul class="pe-redes">
-    <li><a class="pilula pilula-contorno" href="#" data-loja-link="whatsapp" target="_blank" rel="noopener"><span aria-hidden="true">→</span> WhatsApp</a></li>
-    <li><a class="pilula pilula-contorno" href="#" data-loja-link="instagram" target="_blank" rel="noopener"><span aria-hidden="true">→</span> Instagram</a></li>
-    <li><a class="pilula pilula-contorno" href="#" data-loja-link="email"><span aria-hidden="true">→</span> E-mail</a></li>
-  </ul>
-</div>
-
-  <div class="etiqueta" aria-hidden="true">
-  <img class="etiqueta-img" alt="" width="64" height="37">
-  <span class="etiqueta-txt"><strong class="etiqueta-nome"></strong><span class="etiqueta-tipo"></span></span>
-</div>
-
-  <div class="case" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="case-nome" hidden>
-  <canvas class="case-fundo" aria-hidden="true"></canvas>
-  <div class="case-topo">
-    <a class="marca" href="#" data-case="fecha" aria-label="tom sites, voltar ao poço">tom sites<span class="marca-ponto" aria-hidden="true"></span></a>
-    <div class="case-acoes">
-      <button class="redondo" type="button" data-case="anterior" aria-label="Site anterior"><span aria-hidden="true">←</span></button>
-      <button class="redondo" type="button" data-case="proximo" aria-label="Próximo site"><span aria-hidden="true">→</span></button>
-      <button class="pilula pilula-clara" type="button" data-case="fecha">Fechar</button>
+  <footer class="rodape" data-rodape>
+  <div class="rodape__miolo" data-escuro-largo>
+    <div class="rodape__marca">
+      <a class="marca" href="#topo" data-ir="topo" aria-label="tom sites, voltar ao início"><span class="marca__nome">tom sites</span><i class="marca__ponto" aria-hidden="true"></i></a>
+      <p data-escuro>Sites prontos para trocar o texto e publicar no seu domínio.</p>
+      <a class="rodape__email" data-escuro href="#fecho" data-zap="Olá! Vim pelo site da Tom Sites e quero saber mais.">Falar no WhatsApp</a>
     </div>
-  </div>
-  <div class="case-rolagem" tabindex="-1">
-    <article class="case-miolo">
-      <figure class="case-capa moldura"><img alt="" width="1600" height="920"><video class="case-rolo" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
-      <div class="case-info">
-        <div class="case-cabeca">
-          <h2 id="case-nome" class="case-nome"></h2>
-          <p class="case-tipo"></p>
-          <dl class="case-ficha">
-            <div><dt>Categoria</dt><dd class="case-ano"></dd></div>
-            <div><dt>Vem com</dt><dd class="case-papel"></dd></div>
-          </dl>
-          <button class="pilula pilula-brasa case-compra" type="button" data-compra>Quero este site</button>
-        </div>
-        <div class="case-texto"></div>
-      </div>
-      <figure class="case-print moldura"><img alt="" loading="lazy" width="1600" height="1000"></figure>
-      <figure class="case-print moldura"><img alt="" loading="lazy" width="1600" height="1000"></figure>
-      <nav class="case-mais" aria-labelledby="case-mais-titulo">
-        <h3 id="case-mais-titulo" class="case-mais-titulo">Próximos sites</h3>
-        <ul class="case-mais-lista">
-          <li><a class="case-mais-item" href="#" data-case="ir">
-            <span class="case-mais-img moldura"><img alt="" loading="lazy" width="1024" height="589"></span>
-            <span class="case-mais-nome"></span>
-            <span class="case-mais-tipo"></span>
-          </a></li>
-          <li><a class="case-mais-item" href="#" data-case="ir">
-            <span class="case-mais-img moldura"><img alt="" loading="lazy" width="1024" height="589"></span>
-            <span class="case-mais-nome"></span>
-            <span class="case-mais-tipo"></span>
-          </a></li>
-          <li><a class="case-mais-item" href="#" data-case="ir">
-            <span class="case-mais-img moldura"><img alt="" loading="lazy" width="1024" height="589"></span>
-            <span class="case-mais-nome"></span>
-            <span class="case-mais-tipo"></span>
-          </a></li>
-        </ul>
-      </nav>
-    </article>
-  </div>
-</div>
-
-  <div class="obras painel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="obras-titulo" hidden>
-  <div class="painel-topo">
-    <h2 id="obras-titulo" class="painel-titulo">Todos os sites <span class="obras-total"></span></h2>
-    <button class="pilula pilula-clara" type="button" data-fecha>Fechar</button>
-  </div>
-  <ul class="obras-grade"></ul>
-</div>
-
-  <div class="menu painel" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Menu" hidden>
-  <div class="painel-topo">
-    <a class="marca" href="#" data-vai="topo" aria-label="tom sites, voltar ao início">tom sites<span class="marca-ponto" aria-hidden="true"></span></a>
-    <button class="pilula pilula-clara" type="button" data-fecha>Fechar</button>
-  </div>
-  <div class="menu-miolo">
-    <nav class="menu-links" aria-label="Menu">
-      <a href="#" data-vai="topo">Início</a>
-      <a href="#" data-vai="sala">Conhecer o Tom</a>
-      <a href="#" data-abre="obras">Todos os sites</a>
-      <a href="#" data-abre="contato">Garantir acesso</a>
+    <nav class="rodape__colunas" aria-label="Rodapé">
+      <div data-escuro><h2>Biblioteca</h2><ul><li><a href="#modelos">Modelos</a></li><li><a href="#ramos">Por ramo</a></li><li><a href="#solucoes">No celular</a></li></ul></div>
+      <div data-escuro><h2>Comprar</h2><ul><li><a href="#precos">Planos</a></li><li><a href="#como">Como funciona</a></li></ul></div>
+      <div data-escuro><h2>Ajuda</h2><ul><li><a href="#duvidas">Dúvidas</a></li><li><a href="./privacidade/">Privacidade</a></li></ul></div>
+      <div data-escuro><h2>Idiomas</h2><ul><li><a href="./en/" lang="en" hreflang="en">English</a></li><li><a href="./es/" lang="es" hreflang="es">Español</a></li></ul></div>
     </nav>
-    <div class="menu-sobre">
-      <p class="menu-bio">A Tom Sites vende sites prontos: páginas de vendas, sites institucionais, portfólios e links de bio com visual de agência. Você escolhe, troca o texto e publica no seu domínio.</p>
-      <ul class="menu-servicos">
-        <li>244 modelos com código para baixar</li>
-        <li>166 prompts para recriar o visual com IA</li>
-        <li>Fundos animados, heros, seções e elementos 3D</li>
-        <li>Passo a passo para publicar no seu domínio</li>
-      </ul>
-      <a class="menu-email" href="#" data-loja-link="email" data-loja-texto="email"></a>
-      <nav class="linguas" aria-label="Idioma"><a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português</a> <a href="./en/" lang="en" hreflang="en">English</a> <a href="./es/" lang="es" hreflang="es">Español</a></nav>
-    </div>
   </div>
-</div>
+  <div class="rodape__base">
+    <p data-escuro>© 2026 Tom Sites</p>
+    <a class="rodape__topo" href="#topo" data-ir="topo" data-escuro>Voltar ao topo</a>
+  </div>
+  <svg class="rodape__nome" viewBox="0 0 3698 758" style="margin-top: 28px" data-porta="esquerda" aria-hidden="true" data-nome><path fill="currentColor" d="M216 96L216 601L84 601L84 96ZM216 601A48 45 0 0 0 264 646L264 758A180 157 0 0 1 84 601ZM264 646L330 646L330 758L264 758ZM0 243L322 243L322 343L0 343ZM585 343A114 151.5 0 0 0 471 494.5L339 494.5A246 263.5 0 0 1 585 231ZM471 494.5A114 151.5 0 0 0 585 646L585 758A246 263.5 0 0 1 339 494.5ZM585 231A246 263.5 0 0 1 831 494.5L699 494.5A114 151.5 0 0 0 585 343ZM831 494.5A246 263.5 0 0 1 585 758L585 646A114 151.5 0 0 0 699 494.5ZM998 243L998 746L866 746L866 243ZM866 456A219.5 225 0 0 1 1085.5 231L1085.5 343A87.5 113 0 0 0 998 456ZM1085.5 231A219.5 225 0 0 1 1305 456L1173 456A87.5 113 0 0 0 1085.5 343ZM1305 456L1305 746L1173 746L1173 456ZM1173 456A219.5 225 0 0 1 1392.5 231L1392.5 343A87.5 113 0 0 0 1305 456ZM1392.5 231A219.5 225 0 0 1 1612 456L1480 456A87.5 113 0 0 0 1392.5 343ZM1612 456L1612 746L1480 746L1480 456ZM2085.2 368.3A75 47.8 0 0 0 2019 343L2019 231A207 159.8 0 0 1 2201.8 315.8ZM2019 343A75 47.8 0 0 0 1944 390.8L1812 390.8A207 159.8 0 0 1 2019 231ZM1944 390.8A75 47.8 0 0 0 2019 438.5L2019 550.5A207 159.8 0 0 1 1812 390.8ZM2019 438.5A207 159.8 0 0 1 2226 598.3L2094 598.3A75 47.8 0 0 0 2019 550.5ZM2226 598.3A207 159.8 0 0 1 2019 758L2019 646A75 47.8 0 0 0 2094 598.3ZM2019 758A207 159.8 0 0 1 1836.2 673.2L1952.8 620.7A75 47.8 0 0 0 2019 646ZM2401 243L2401 746L2269 746L2269 243ZM2335 158A79 79 0 0 1 2256 79A79 79 0 0 1 2335 0L2335 0A79 79 0 0 1 2414 79A79 79 0 0 1 2335 158ZM2656 96L2656 601L2524 601L2524 96ZM2656 601A48 45 0 0 0 2704 646L2704 758A180 157 0 0 1 2524 601ZM2704 646L2770 646L2770 758L2704 758ZM2440 243L2762 243L2762 343L2440 343ZM2849 450.5L3265 450.5L3265 542.5L2849 542.5ZM3137.3 520.8A114 151.5 0 0 0 3025 343L3025 231A246 263.5 0 0 1 3267.3 540.3ZM3025 343A114 151.5 0 0 0 2911 494.5L2779 494.5A246 263.5 0 0 1 3025 231ZM2911 494.5A114 151.5 0 0 0 3109.7 595.9L3207.8 670.8A246 263.5 0 0 1 2779 494.5ZM3557.2 368.3A75 47.8 0 0 0 3491 343L3491 231A207 159.8 0 0 1 3673.8 315.8ZM3491 343A75 47.8 0 0 0 3416 390.8L3284 390.8A207 159.8 0 0 1 3491 231ZM3416 390.8A75 47.8 0 0 0 3491 438.5L3491 550.5A207 159.8 0 0 1 3284 390.8ZM3491 438.5A207 159.8 0 0 1 3698 598.3L3566 598.3A75 47.8 0 0 0 3491 550.5ZM3698 598.3A207 159.8 0 0 1 3491 758L3491 646A75 47.8 0 0 0 3566 598.3ZM3491 758A207 159.8 0 0 1 3308.2 673.2L3424.8 620.7A75 47.8 0 0 0 3491 646Z"/></svg>
+</footer>
 
-  <div class="contato painel" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="contato-titulo" hidden>
-  <div class="painel-topo">
-    <span class="painel-rotulo"><span class="ponto-vivo" aria-hidden="true"></span>Acesso à biblioteca completa</span>
-    <button class="pilula pilula-clara" type="button" data-fecha>Fechar</button>
+  <!-- a janela do modelo: o site rodando no celular e o pedido -->
+<dialog class="janela" data-janela aria-labelledby="janela-nome" data-lenis-prevent>
+  <div class="janela__miolo">
+    <div class="janela__tela"><video muted loop playsinline preload="none"></video></div>
+    <div class="janela__texto">
+      <p class="janela__numero" data-j-numero></p>
+      <h2 class="titulo" id="janela-nome" data-j-nome></h2>
+      <p class="apoio" data-j-ramo></p>
+      <p class="janela__nota">Vem com o código HTML e o prompt para a IA. Está em todos os planos.</p>
+      <div class="janela__acoes">
+        <a class="botao botao--luz" href="#precos" data-j-planos>Ver os planos</a>
+        <a class="botao botao--contorno" href="#fecho" data-j-zap>Quero este modelo</a>
+      </div>
+    </div>
+    <button class="janela__fecha" type="button" data-j-fecha aria-label="Fechar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
-  <h2 id="contato-titulo" class="contato-titulo">Leve os sites para o <em>seu</em> domínio.</h2>
-  <p class="contato-texto">São 244 modelos, e 30 deles você acabou de ver girando no poço. Todo plano abre a biblioteca inteira: muda só o tempo de acesso.</p>
-  <div class="planos" data-loja-planos></div>
-  <p class="planos-nota">Quando o plano acaba, o site que você já publicou continua no ar.</p>
-  <h3 class="oferta-titulo">O que vem em todos os planos</h3>
-  <ul class="oferta-itens">
-    <li><strong>74 páginas completas</strong> de vendas, lançamento e institucional</li>
-    <li><strong>45 heros, 59 seções e 39 fundos animados</strong> para montar a sua</li>
-    <li><strong>166 prompts para IA</strong> que recriam o visual com o seu texto</li>
-    <li><strong>Sites para bio, portfólios e elementos 3D</strong></li>
-    <li><strong>Passo a passo</strong> para publicar no seu domínio, em qualquer hospedagem</li>
-  </ul>
-  <div class="contato-acoes">
-    <a class="pilula pilula-contorno pilula-grande" href="#" data-loja-link="whatsapp" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>
-  </div>
-</div>
+</dialog>
 
 
   <script src="./rastreio.js" defer></script>
